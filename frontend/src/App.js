@@ -1,0 +1,68 @@
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import { LanguageProvider } from './context/LanguageContext';
+import { CartProvider } from './context/CartContext';
+import Navbar from './components/Navbar';
+import Home from './pages/Home';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import MarketPlace from './pages/MarketPlace';
+import ProductDetail from './pages/ProductDetail';
+import ProducteurDashboard from './pages/ProducteurDashboard';
+import './App.css';
+
+// Route producteur uniquement
+const ProducteurRoute = ({ children }) => {
+  const { user } = useAuth();
+  if (!user) return <Navigate to="/login" replace />;
+  if (user.role !== 'producteur') return <Navigate to="/marketplace" replace />;
+  return children;
+};
+
+function AppRoutes() {
+  return (
+    <>
+      <Navbar />
+      <main>
+        <Routes>
+          {/* Public */}
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/marketplace" element={<MarketPlace />} />
+          <Route path="/produit/:id" element={<ProductDetail />} />
+
+          {/* Protected: Producteur only */}
+          <Route
+            path="/dashboard"
+            element={
+              <ProducteurRoute>
+                <ProducteurDashboard />
+              </ProducteurRoute>
+            }
+          />
+
+          {/* Catch-all → accueil */}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </main>
+    </>
+  );
+}
+
+function App() {
+  return (
+    <LanguageProvider>
+      <AuthProvider>
+        <CartProvider>
+          <Router>
+            <AppRoutes />
+          </Router>
+        </CartProvider>
+      </AuthProvider>
+    </LanguageProvider>
+  );
+}
+
+export default App;
