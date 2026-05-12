@@ -8,6 +8,7 @@ import Home from './pages/Home';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import MarketPlace from './pages/MarketPlace';
+import MarketplacePreview from './pages/MarketplacePreview';
 import ProductDetail from './pages/ProductDetail';
 import ProducteurDashboard from './pages/ProducteurDashboard';
 import './App.css';
@@ -31,6 +32,7 @@ function AppRoutes() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/marketplace" element={<MarketPlace />} />
+          <Route path="/marketplace-preview" element={<MarketplacePreview />} />
           <Route path="/produit/:id" element={<ProductDetail />} />
 
           {/* Protected: Producteur only */}

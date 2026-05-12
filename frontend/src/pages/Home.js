@@ -38,9 +38,6 @@ export default function Home() {
           <div className="orb orb-3"></div>
         </div>
         <div className="container hero-content">
-          <div className="hero-badge animate-fadeUp">
-            🏆 Hackathon Labé 2026 · Numérique & Développement Local
-          </div>
           <h1 className="hero-title animate-fadeUp" style={{ animationDelay: '0.1s' }}>
             Le marché des <span className="hero-highlight">producteurs de Labé</span>, en ligne
           </h1>
@@ -62,7 +59,7 @@ export default function Home() {
               </>
             ) : (
               <>
-                <Link to="/marketplace" className="btn btn-primary hero-cta">
+                <Link to="/marketplace-preview" className="btn btn-primary hero-cta">
                   🛒 Voir les offres
                 </Link>
                 <Link to="/register" className="btn btn-outline hero-cta">

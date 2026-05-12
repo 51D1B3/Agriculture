@@ -1,6 +1,7 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "LabéMarché",
+  "name": "LabéMarché - Le Marché des Producteurs de Labé",
+  "description": "Plateforme de mise en relation directe entre agriculteurs et acheteurs de la région de Labé.",
   "icons": [
     {
       "src": "favicon.ico",
@@ -20,6 +21,7 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#2e7d32",
+  "background_color": "#ffffff",
+  "orientation": "portrait"
 }

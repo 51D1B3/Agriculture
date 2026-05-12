@@ -9,7 +9,7 @@ const Register = () => {
   const { register, loading } = useAuth();
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
-    name: '', email: '', password: '',
+    name: '', email: '', password: '', passwordConfirm: '',
     role: 'acheteur', phone: '', localisation: 'Labé Centre',
   });
   const [error, setError] = useState('');
@@ -22,6 +22,10 @@ const Register = () => {
     setError('');
     if (formData.password.length < 6) {
       setError('Le mot de passe doit contenir au moins 6 caractères');
+      return;
+    }
+    if (formData.password !== formData.passwordConfirm) {
+      setError('Les mots de passe ne correspondent pas');
       return;
     }
     const result = await register(formData);
@@ -111,6 +115,15 @@ const Register = () => {
               id="password" type="password" name="password" className="form-input"
               placeholder="Min. 6 caractères"
               value={formData.password} onChange={handleChange} required
+            />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="passwordConfirm">Confirmer le mot de passe</label>
+            <input
+              id="passwordConfirm" type="password" name="passwordConfirm" className="form-input"
+              placeholder="Tapez votre mot de passe à nouveau"
+              value={formData.passwordConfirm} onChange={handleChange} required
             />
           </div>
 
