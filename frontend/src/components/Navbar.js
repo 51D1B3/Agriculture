@@ -44,6 +44,11 @@ export default function Navbar() {
               {t('dashboard')}
             </Link>
           )}
+          {user?.role === 'acheteur' && (
+            <Link to="/buyer-dashboard" className={`nav-link ${isActive('/buyer-dashboard') ? 'active' : ''}`}>
+              {t('dashboard')}
+            </Link>
+          )}
         </div>
 
         {/* Language selector + Auth section */}
@@ -116,6 +121,11 @@ export default function Navbar() {
           </Link>
           {user?.role === 'producteur' && (
             <Link to="/dashboard" className="mobile-link" onClick={() => setMenuOpen(false)}>
+              {t('dashboard')}
+            </Link>
+          )}
+          {user?.role === 'acheteur' && (
+            <Link to="/buyer-dashboard" className="mobile-link" onClick={() => setMenuOpen(false)}>
               {t('dashboard')}
             </Link>
           )}

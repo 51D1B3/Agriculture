@@ -12,26 +12,26 @@
   --orange:       #F4A261;
   --red:          #E63946;
 
-  --bg:           #0D1B14;
-  --bg-mid:       #122018;
-  --surface:      rgba(45, 106, 79, 0.12);
-  --surface-2:    rgba(45, 106, 79, 0.22);
-  --glass:        rgba(13, 27, 20, 0.75);
-  --border:       rgba(116, 198, 157, 0.18);
-  --border-strong:rgba(116, 198, 157, 0.35);
+  --bg:           #FFFFFF;
+  --bg-mid:       #F8FAF9;
+  --surface:      rgba(45, 106, 79, 0.06);
+  --surface-2:    rgba(45, 106, 79, 0.12);
+  --glass:        rgba(255, 255, 255, 0.9);
+  --border:       rgba(45, 106, 79, 0.1);
+  --border-strong:rgba(45, 106, 79, 0.2);
 
-  --text:         #F0FFF4;
-  --text-muted:   rgba(240, 255, 244, 0.5);
-  --text-faint:   rgba(240, 255, 244, 0.28);
+  --text:         #1B4332;
+  --text-muted:   #4B6358;
+  --text-faint:   #889C92;
 
   --radius-sm:    8px;
   --radius:       14px;
   --radius-lg:    22px;
   --radius-xl:    32px;
 
-  --shadow-sm: 0 2px 12px rgba(0,0,0,0.3);
-  --shadow:    0 8px 32px rgba(0,0,0,0.45);
-  --shadow-lg: 0 20px 60px rgba(0,0,0,0.6);
+  --shadow-sm: 0 2px 12px rgba(27, 67, 50, 0.08);
+  --shadow:    0 8px 32px rgba(27, 67, 50, 0.12);
+  --shadow-lg: 0 20px 60px rgba(27, 67, 50, 0.15);
 
   --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -45,9 +45,9 @@ body {
   font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--bg);
   background-image:
-    radial-gradient(ellipse 100% 60% at 50% -10%, rgba(45,106,79,0.28) 0%, transparent 70%),
-    radial-gradient(ellipse 60% 50% at 10% 80%, rgba(27,67,50,0.22) 0%, transparent 70%),
-    radial-gradient(ellipse 50% 40% at 90% 60%, rgba(64,145,108,0.12) 0%, transparent 70%);
+    radial-gradient(ellipse 100% 60% at 50% -10%, rgba(116, 198, 157, 0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 50% at 10% 80%, rgba(216, 243, 220, 0.3) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 90% 60%, rgba(233, 196, 106, 0.1) 0%, transparent 70%);
   color: var(--text);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
@@ -186,7 +186,8 @@ input, select, textarea { font-family: inherit; }
 select.form-input option { background: var(--bg-mid); color: var(--text); }
 
 /* ─── Page layout helper ──────────────────────────────── */
-.page { padding: 80px 0 60px; min-height: 100vh; }
+.page { padding: 100px 0 60px; min-height: 100vh; }
+
 
 /* ─── Animations ─────────────────────────────────────── */
 @keyframes fadeUp {

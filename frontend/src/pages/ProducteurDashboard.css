@@ -1,23 +1,44 @@
 /* ─── Dashboard ─────────────────────────────────────── */
-.dashboard-page { padding-top: 90px; }
+.dashboard-page { padding-top: 100px; }
 
 .dashboard-header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 28px;
+  gap: 24px;
+  margin-bottom: 36px;
+  padding: 28px 32px;
+  background: var(--glass);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
   flex-wrap: wrap;
 }
 .dashboard-title {
-  font-size: 1.8rem;
-  font-weight: 800;
+  font-size: 2.2rem;
+  font-weight: 900;
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 4px;
+  gap: 16px;
+  margin-bottom: 6px;
+  color: var(--green-dark);
+  letter-spacing: -0.8px;
 }
-.dashboard-subtitle { color: var(--text-muted); font-size: 0.95rem; }
+.dashboard-title span { filter: drop-shadow(0 4px 8px rgba(45,106,79,0.15)); }
+.dashboard-subtitle {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+.dashboard-subtitle strong { color: var(--green); font-weight: 700; }
+
+#btn-new-offer {
+  padding: 14px 28px;
+  font-size: 1rem;
+  font-weight: 700;
+  box-shadow: var(--shadow);
+}
+
 
 /* Alerts */
 .dashboard-alert {

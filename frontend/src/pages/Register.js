@@ -30,7 +30,7 @@ const Register = () => {
     }
     const result = await register(formData);
     if (result.success) {
-      navigate(formData.role === 'producteur' ? '/dashboard' : '/marketplace');
+      navigate(formData.role === 'producteur' ? '/dashboard' : '/buyer-dashboard');
     } else {
       setError(result.message);
     }

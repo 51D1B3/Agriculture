@@ -11,13 +11,16 @@ import MarketPlace from './pages/MarketPlace';
 import MarketplacePreview from './pages/MarketplacePreview';
 import ProductDetail from './pages/ProductDetail';
 import ProducteurDashboard from './pages/ProducteurDashboard';
+import BuyerDashboard from './pages/BuyerDashboard';
 import './App.css';
 
-// Route producteur uniquement
-const ProducteurRoute = ({ children }) => {
+// Route protégée générique
+const PrivateRoute = ({ children, role }) => {
   const { user } = useAuth();
   if (!user) return <Navigate to="/login" replace />;
-  if (user.role !== 'producteur') return <Navigate to="/marketplace" replace />;
+  if (role && user.role !== role) {
+    return <Navigate to={user.role === 'producteur' ? '/dashboard' : '/buyer-dashboard'} replace />;
+  }
   return children;
 };
 
@@ -39,9 +42,19 @@ function AppRoutes() {
           <Route
             path="/dashboard"
             element={
-              <ProducteurRoute>
+              <PrivateRoute role="producteur">
                 <ProducteurDashboard />
-              </ProducteurRoute>
+              </PrivateRoute>
+            }
+          />
+
+          {/* Protected: Buyer only */}
+          <Route
+            path="/buyer-dashboard"
+            element={
+              <PrivateRoute role="acheteur">
+                <BuyerDashboard />
+              </PrivateRoute>
             }
           />
 
@@ -52,6 +65,7 @@ function AppRoutes() {
     </>
   );
 }
+
 
 function App() {
   return (

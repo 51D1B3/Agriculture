@@ -19,7 +19,7 @@ const Login = () => {
     if (result.success) {
       // Redirection selon le rôle
       const user = JSON.parse(localStorage.getItem('user') || '{}');
-      navigate(user.role === 'producteur' ? '/dashboard' : '/marketplace');
+      navigate(user.role === 'producteur' ? '/dashboard' : '/buyer-dashboard');
     } else {
       setError(result.message);
     }
